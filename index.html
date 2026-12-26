@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172c29">
+  <title>Netherland 62/59 🇳🇱🇲🇦🇺🇸</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="topline"><span class="brand">NETHERLAND <small>62/59 🇳🇱🇲🇦🇺🇸</small></span><button id="cartTop" class="cart-pill">Panier <b id="cartCount">0</b></button></div>
+    <p class="eyebrow">LA BOUTIQUE GÉNÉRALISTE</p>
+    <h1>Trouvez votre prochain coup de cœur.</h1>
+    <p class="sub">Mode, beauté, technologie, maison et bien plus.</p>
+    <label class="search"><span>⌕</span><input id="search" placeholder="Rechercher un produit…"></label>
+  </header>
+  <main>
+    <nav id="categories" class="categories" aria-label="Catégories"></nav>
+    <div class="section-head"><div><p class="eyebrow dark">SÉLECTION</p><h2>Nos produits</h2></div><span id="resultCount" class="muted"></span></div>
+    <section id="products" class="products"></section>
+    <section class="trust"><span>🇪🇺</span><div><b>Paiement et réception au choix</b><p>Choisissez votre mode de paiement et livraison ou retrait lors de la commande.</p></div></section>
+  </main>
+
+  <div id="cartPanel" class="drawer hidden">
+    <div class="drawer-head"><h2>Votre panier</h2><button class="icon-btn" id="closeCart" aria-label="Fermer">✕</button></div>
+    <div id="cartLines"></div>
+    <div class="total-row"><span>Total</span><b id="cartTotal">0,00 €</b></div>
+    <button id="checkoutBtn" class="primary full">Commander</button>
+  </div>
+  <div id="checkoutPanel" class="drawer hidden">
+    <div class="drawer-head"><h2>Finaliser la commande</h2><button class="icon-btn" id="closeCheckout">✕</button></div>
+    <form id="checkoutForm">
+      <label>Nom complet<input name="customerName" required autocomplete="name" placeholder="Votre nom"></label>
+      <label>Téléphone<input name="phone" required autocomplete="tel" placeholder="+33…"></label>
+      <label>Moyen de paiement
+        <select name="paymentMethod"><option value="card">Carte bancaire (à confirmer)</option><option value="paypal">PayPal (à confirmer)</option><option value="cash">Paiement à la livraison / au retrait</option></select>
+      </label>
+      <label>Réception
+        <select name="fulfilment" id="fulfilment"><option value="delivery">Livraison à domicile</option><option value="pickup">Retrait</option></select>
+      </label>
+      <label id="addressWrap">Adresse de livraison<textarea name="address" rows="2" placeholder="Rue, code postal, ville"></textarea></label>
+      <label>Note (facultatif)<textarea name="note" rows="2" placeholder="Précisions sur votre commande"></textarea></label>
+      <p class="fineprint">La commande sera transmise au vendeur. Les options carte bancaire et PayPal ne débitent pas encore : leur prestataire de paiement devra être configuré avant toute vente en ligne.</p>
+      <button class="primary full" type="submit">Envoyer ma commande</button>
+    </form>
+    <p id="formMessage" class="message" role="status"></p>
+  </div>
+  <div id="overlay" class="overlay hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
